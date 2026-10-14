@@ -1,0 +1,229 @@
+/*
+ * Memoria Spot UI — Capa de Estilos y Tokens de Diseño
+ *
+ * Sistema de diseño de cristal esmerilado (frosted glass), materiales neutros
+ * y señales de contraste para estilizar componentes nuevos o existentes.
+ *
+ * Tamaños de botón adaptativos:
+ *   - Móvil (< 768px): 48px (touch-friendly)
+ *   - Desktop (≥ 768px): 44px
+ *   - Botones sin márgenes ni paddings exteriores forzados.
+ */
+@layer base {
+  :root {
+    /* Geometría adaptativa */
+    --ui-btn: 48px;                /* Móvil por defecto */
+    --ui-pad: 0px;                 /* Sin padding exterior forzado en botones */
+    --ui-dock-radius: 9999px;      /* Píldora natural */
+    --ui-panel-radius: 28px;
+    --ui-panel-pad: 12px;
+    --ui-inner-radius: calc(var(--ui-panel-radius) - var(--ui-panel-pad)); /* 16px */
+    --ui-chip-radius: calc(var(--ui-inner-radius) - 8px);                  /* 8px  */
+
+    /* Light = "pearl frost": vidrio gris pálido al 50% sobre campo perla #c8c8cd, tinta oscura */
+    --glass-bg: rgba(198, 198, 204, 0.5);
+    --glass-bg-strong: rgba(198, 198, 204, 0.72);
+    --glass-border: rgba(0, 0, 0, 0.07);
+    --glass-highlight: rgba(255, 255, 255, 0.4);
+    --glass-depth: 0 10px 40px -12px rgba(0, 0, 0, 0.18);
+    --glass-blur: 40px;
+    --ui-field: #c8c8cd;
+    --ui-ink: #171717;               /* Texto principal (neutral-900) */
+    --ui-ink-2: #262626;             /* Texto secundario, iconos inactivos (neutral-800) */
+    --ui-ink-3: #46464b;             /* Texto terciario — suelo de contraste claro */
+    --ui-hover: rgba(0, 0, 0, 0.06);
+    --ui-pressed: rgba(0, 0, 0, 0.08);
+    --ui-divider: rgba(0, 0, 0, 0.08);
+    --ui-focus: #0369a1;             /* sky-700 */
+    --ui-danger-hover-bg: rgba(239, 68, 68, 0.1);
+    --ui-danger-hover-text: #7f1d1d; /* red-900 */
+  }
+
+  /* Desktop (≥ 768px): botones a 44px */
+  @media (min-width: 768px) {
+    :root {
+      --ui-btn: 44px;
+    }
+  }
+
+  /* Dark = "smoke glass": grafito translúcido al 66%, tinta blanca */
+  .dark {
+    --glass-bg: rgba(30, 30, 32, 0.66);
+    --glass-bg-strong: rgba(30, 30, 32, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-highlight: rgba(255, 255, 255, 0.18);
+    --glass-depth: 0 10px 40px -12px rgba(0, 0, 0, 0.35);
+    --glass-blur: 32px;
+    --ui-field: #0a0a0c;
+    --ui-ink: #ffffff;
+    --ui-ink-2: rgba(255, 255, 255, 0.85);
+    --ui-ink-3: rgba(255, 255, 255, 0.85);
+    --ui-hover: rgba(0, 0, 0, 0.14);
+    --ui-pressed: rgba(255, 255, 255, 0.1);
+    --ui-divider: rgba(255, 255, 255, 0.14);
+    --ui-focus: #bae6fd;             /* sky-200 */
+    --ui-danger-hover-bg: rgba(239, 68, 68, 0.22);
+    --ui-danger-hover-text: #fee2e2; /* red-100 */
+  }
+
+  @media (min-width: 768px) {
+    .dark {
+      --ui-btn: 44px;
+    }
+  }
+}
+
+@layer components {
+  /* Superficie de cristal para cualquier elemento flotante o tarjeta */
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    color: var(--ui-ink);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      var(--glass-depth);
+  }
+
+  /* Modales, hojas desplegables y menús con mayor opacidad */
+  .glass-strong {
+    background: var(--glass-bg-strong);
+  }
+
+  /* Botón de icono circular adaptativo (48px en móvil, 44px en desktop) */
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ui-btn);
+    height: var(--ui-btn);
+    border-radius: 9999px;
+    color: var(--ui-ink-2);
+    transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+    -webkit-tap-highlight-color: transparent;
+    flex-shrink: 0;
+  }
+  .pill-btn:hover {
+    background: var(--ui-hover);
+    color: var(--ui-ink);
+  }
+  .pill-btn:active {
+    transform: scale(0.94);
+  }
+  .pill-btn:focus-visible,
+  .pill:focus-visible {
+    outline: 2px solid var(--ui-focus);
+    outline-offset: 2px;
+  }
+  .pill-btn[aria-pressed='true'] {
+    background: var(--ui-pressed);
+    color: var(--ui-ink);
+  }
+  /* Variante destructiva */
+  .pill-btn--danger:hover {
+    background: var(--ui-danger-hover-bg);
+    color: var(--ui-danger-hover-text);
+  }
+
+  /* Píldora de texto (32px de altura) */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ui-ink-2);
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .pill:hover {
+    background: var(--ui-hover);
+    color: var(--ui-ink);
+  }
+  .pill[aria-pressed='true'] {
+    background: var(--ui-pressed);
+    color: var(--ui-ink);
+  }
+
+  /* Barra o contenedor de herramientas flexible (sin márgenes excesivos) */
+  .dock {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: var(--ui-pad);
+    border-radius: var(--ui-dock-radius);
+  }
+
+  /* Jerarquía concéntrica de paneles: 28 → 16 → 8 */
+  .panel {
+    border-radius: var(--ui-panel-radius);
+    padding: var(--ui-panel-pad);
+  }
+  .panel-inner {
+    border-radius: var(--ui-inner-radius);
+  }
+  .panel-chip {
+    border-radius: var(--ui-chip-radius);
+  }
+
+  /* Separadores */
+  .dock-divider {
+    align-self: center;
+    width: 60%;
+    height: 1px;
+    background: var(--ui-divider);
+  }
+  .dock-divider--vertical {
+    width: 1px;
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill-btn,
+  .pill {
+    transition: none;
+  }
+  .pill-btn:active {
+    transform: none;
+  }
+}
+
+/* Efecto ripple háptico al interactuar sobre fondos */
+@layer components {
+  .nav-ripple {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    border-radius: 9999px;
+    border: 2px solid rgba(23, 23, 23, 0.85);
+    box-shadow: 0 0 18px rgba(125, 211, 252, 0.55);
+    pointer-events: none;
+    animation: nav-ripple 650ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  .dark .nav-ripple {
+    border-color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+@keyframes nav-ripple {
+  from {
+    transform: scale(0.25);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-ripple {
+    animation-duration: 1ms;
+  }
+}
