@@ -8,8 +8,26 @@
  *   - Móvil (< 768px): 48px (touch-friendly)
  *   - Desktop (≥ 768px): 44px
  *   - Botones sin márgenes ni paddings exteriores forzados.
- */
 @layer base {
+  /* Scrollbar invisible en todas las plataformas */
+  html,
+  body,
+  #root,
+  * {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  #root::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none !important;
+    width: 0px !important;
+    height: 0px !important;
+    background: transparent !important;
+  }
+
   :root {
     /* Geometría adaptativa */
     --ui-btn: 48px;                /* Móvil por defecto */

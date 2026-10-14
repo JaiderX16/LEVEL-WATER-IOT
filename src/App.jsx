@@ -222,7 +222,7 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen w-full bg-[#c8c8cd] dark:bg-[#0a0a0c] text-neutral-900 dark:text-white select-none relative overflow-x-hidden p-3 sm:p-6 lg:p-8 flex flex-col justify-between">
+    <div className="min-h-screen w-full bg-[#c8c8cd] dark:bg-[#0a0a0c] text-neutral-900 dark:text-white relative overflow-y-auto overflow-x-hidden p-3 sm:p-6 lg:p-8 flex flex-col justify-between">
 
 
       {/* Ambient background blur orbs */}
@@ -343,7 +343,7 @@ export default function App() {
           </div>
 
           {/* Physical Water Tank Chamber (pad 10 + inner r26 = 36) */}
-          <div className="relative w-60 sm:w-68 h-[340px] sm:h-[370px] rounded-[36px] glass p-2.5 my-4 flex flex-col justify-end shadow-2xl">
+          <div className="relative w-60 sm:w-68 h-[340px] sm:h-[370px] rounded-[36px] border border-black/[0.08] dark:border-white/[0.14] bg-white/[0.04] dark:bg-white/[0.02] backdrop-blur-md p-2.5 my-4 flex flex-col justify-end shadow-2xl">
             {/* Top Fitting Cap */}
             <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-12 h-2.5 rounded-t-lg bg-black/[0.08] dark:bg-white/[0.10] border-t border-x border-black/[0.06] dark:border-white/[0.12]" />
 
@@ -359,30 +359,30 @@ export default function App() {
               ))}
             </div>
 
-            {/* Inner fluid volume (r26) */}
-            <div className="relative w-full h-full rounded-[26px] overflow-hidden flex flex-col justify-end bg-black/[0.03] dark:bg-black/[0.30]">
+            {/* Inner fluid volume (r26) - Clean crystal without black filter */}
+            <div className="relative w-full h-full rounded-[26px] overflow-hidden flex flex-col justify-end bg-transparent">
               <div
                 className="w-full relative transition-[height] duration-700 ease-out"
                 style={{
                   height: `${Math.max(6, level)}%`,
                   background:
                     overall === 'danger'
-                      ? 'linear-gradient(180deg, rgba(239, 68, 68, 0.45) 0%, rgba(185, 28, 28, 0.75) 100%)'
+                      ? 'linear-gradient(180deg, #f87171 0%, #ef4444 35%, #b91c1c 100%)'
                       : overall === 'warn'
-                      ? 'linear-gradient(180deg, rgba(245, 158, 11, 0.45) 0%, rgba(180, 83, 9, 0.75) 100%)'
-                      : 'linear-gradient(180deg, rgba(14, 165, 233, 0.45) 0%, rgba(3, 105, 161, 0.75) 100%)'
+                      ? 'linear-gradient(180deg, #fbbf24 0%, #f59e0b 35%, #d97706 100%)'
+                      : 'linear-gradient(180deg, #38bdf8 0%, #0ea5e9 35%, #0284c7 100%)'
                 }}
               >
-                {/* Animated Organic Liquid Waves */}
+                {/* Animated Organic Liquid Waves - Vibrant and clear */}
                 <div className="absolute -top-3 left-0 w-full overflow-hidden h-3.5 pointer-events-none">
                   {/* Back Wave */}
                   <svg
-                    className={`absolute top-0 left-0 w-[200%] h-full animate-wave-drift opacity-40 ${
+                    className={`absolute top-0 left-0 w-[200%] h-full animate-wave-drift opacity-60 ${
                       overall === 'danger'
-                        ? 'text-red-700'
+                        ? 'text-red-400'
                         : overall === 'warn'
-                        ? 'text-amber-700'
-                        : 'text-sky-700'
+                        ? 'text-amber-300'
+                        : 'text-sky-300'
                     }`}
                     viewBox="0 0 1200 30"
                     preserveAspectRatio="none"
@@ -394,12 +394,12 @@ export default function App() {
                   </svg>
                   {/* Front Wave */}
                   <svg
-                    className={`absolute top-0.5 left-0 w-[200%] h-full animate-wave-drift-fast opacity-90 ${
+                    className={`absolute top-0.5 left-0 w-[200%] h-full animate-wave-drift-fast opacity-95 ${
                       overall === 'danger'
-                        ? 'text-rose-500'
+                        ? 'text-red-500'
                         : overall === 'warn'
-                        ? 'text-amber-500'
-                        : 'text-cyan-400'
+                        ? 'text-amber-400'
+                        : 'text-sky-400'
                     }`}
                     viewBox="0 0 1200 30"
                     preserveAspectRatio="none"
